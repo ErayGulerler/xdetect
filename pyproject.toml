@@ -1,0 +1,36 @@
+[project]
+name = "xdetect"
+version = "0.1.0"
+description = "Raspberry Pi computer vision system that detects a white X-shaped IR beacon on a grey background for precision drone landing."
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Eray Gulerler" }]
+dependencies = [
+    "numpy>=1.26",
+    "opencv-python>=4.9",
+    "pyyaml>=6.0",
+    "pymavlink>=2.4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+xdetect-run = "scripts.run:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/xdetect"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+
+# picamera2 is intentionally NOT listed here. On a Raspberry Pi it is installed
+# via apt (python3-picamera2), not pip. The code imports it with a try/except and
+# falls back to cv2.VideoCapture on dev machines.
