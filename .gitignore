@@ -223,3 +223,6 @@ tests/fixtures/
 *.npy
 *.mp4
 *.avi
+
+# Local agent settings
+.claude/

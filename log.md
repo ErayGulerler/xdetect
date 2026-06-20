@@ -24,3 +24,26 @@ Design decisions:
 - Fixtures use a fixed seed so detector tests are reproducible.
 
 Test status: no tests yet, that is Stage 2. Generator verified by rendering a batch.
+
+## 2026-06-20 Stage 2: Preprocessing and X detector (#2)
+
+Built:
+- src/xdetect/preprocess.py: grayscale, Gaussian blur, threshold (Otsu default
+  with a fixed override), then morphological open and close. Returns a 0/255 mask.
+- src/xdetect/detector.py: finds external contours and classifies each with two
+  rotation and scale invariant cues, cv2.matchShapes against the programmatic
+  reference X plus a deep convexity defect count. A candidate must pass both.
+  Returns a Detection dataclass (detected, center_px, offset_norm in [-1,1],
+  area, confidence). Picks the highest confidence candidate.
+- tests/conftest.py regenerates fixtures with a fixed seed each session.
+- tests/test_preprocess.py and tests/test_detector.py.
+
+Design decisions:
+- Defect depth threshold scales with sqrt(area) so the four X notches are
+  detected at any beacon size. This is what rejects circles and squares, which
+  can slip under the matchShapes tolerance but have zero deep defects.
+- Confidence is shape_score (distance vs tolerance) times defect_score
+  (saturating at 4 defects), so a clean centered X scores near 1.0.
+
+Test status: 13 passed. All 12 X fixtures detected across random rotation and
+scale, centroids within tolerance, all three negatives rejected.
