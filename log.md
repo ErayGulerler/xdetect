@@ -66,3 +66,21 @@ Design decisions:
 
 Test status: 13 passed (unchanged). Smoke tested run.py against a synthetic 30
 frame clip, 30 of 30 frames detected at 0.977 mean confidence.
+
+## 2026-06-20 Stage 4: Debug overlay and live tuner (#4)
+
+Built:
+- src/xdetect/overlay.py: draw() annotates a frame with the image center
+  crosshair, the beacon contour (from the mask), centroid, the offset vector,
+  and a text panel with offset, area, confidence, FPS, and pose. draw() is pure
+  drawing with no GUI dependency. show, wait_quit, and destroy wrap cv2 highgui.
+- scripts/tune.py: trackbar window over the real preprocess and detect pipeline
+  on a webcam or video. Sliders cover blur, Otsu toggle, fixed threshold, morph
+  size and iterations, min area, match tolerance, min defects, and defect depth.
+  Press s to save back to config.yaml, r to rewind a video, q to quit. The
+  slider to config mapping is in pure helpers so it is testable without a GUI.
+- config.py gained save_config to write a validated Config back to YAML.
+- run.py now passes the mask to overlay.draw so the contour is drawn.
+
+Test status: 13 passed (unchanged). Smoke tested overlay.draw on a fixture, the
+tuner slider round trip, and save_config round trip headlessly.

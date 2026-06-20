@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 import yaml
@@ -119,3 +119,13 @@ def load_config(path: str | Path = "config.yaml") -> Config:
     cfg = Config(**sections)
     _validate(cfg)
     return cfg
+
+
+def save_config(cfg: Config, path: str | Path = "config.yaml") -> None:
+    """Validate and write a Config back to YAML. Used by the live tuner."""
+    _validate(cfg)
+    data = {name: asdict(getattr(cfg, name)) for name in _SECTIONS}
+    with Path(path).open("w", encoding="utf-8") as handle:
+        handle.write("# xdetect configuration\n")
+        handle.write("# Written by scripts/tune.py. Edit by hand or retune live.\n\n")
+        yaml.safe_dump(data, handle, sort_keys=False, default_flow_style=False)

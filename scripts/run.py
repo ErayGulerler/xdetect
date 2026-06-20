@@ -115,7 +115,7 @@ def main(argv=None) -> int:
                 t0 = time.time()
 
             if show:
-                vis = overlay_mod.draw(frame, detection, fps=fps, pose=pose)
+                vis = overlay_mod.draw(frame, detection, fps=fps, pose=pose, mask=mask)
                 overlay_mod.show("xdetect", vis)
                 if overlay_mod.wait_quit():
                     break
