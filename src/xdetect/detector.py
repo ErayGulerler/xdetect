@@ -22,8 +22,17 @@ import numpy as np
 from .config import DetectorConfig
 
 # The reference X is built programmatically in the synthetic generator, so there
-# is no binary asset dependency and the reference matches what we render.
-from scripts.gen_synthetic import reference_x_contour
+# is no binary asset dependency and the reference matches what we render. When a
+# script is run directly its own folder, not the repo root, is on sys.path, so we
+# add the repo root as a fallback to keep this import working in every entry mode.
+try:
+    from scripts.gen_synthetic import reference_x_contour
+except ModuleNotFoundError:  # pragma: no cover - exercised via direct script runs
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    from scripts.gen_synthetic import reference_x_contour
 
 
 @dataclass

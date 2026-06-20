@@ -47,3 +47,22 @@ Design decisions:
 
 Test status: 13 passed. All 12 X fixtures detected across random rotation and
 scale, centroids within tolerance, all three negatives rejected.
+
+## 2026-06-20 Stage 3: Camera abstraction and run loop (#3)
+
+Built:
+- src/xdetect/camera.py: CameraSource base with three backends. PiCamera2Source
+  (lazy import, Pi only), VideoCaptureSource for webcam index or video file. A
+  create_camera factory honors camera.source and auto prefers picamera2 when
+  importable, otherwise the webcam. Context manager releases the device.
+- scripts/run.py: capture, preprocess, detect, then print per frame JSON. Pose,
+  output sinks, and the overlay are imported optionally so the loop runs now and
+  later stages just plug in. Flags for source, video, device, max-frames, show,
+  and quiet. Tracks a rolling FPS.
+
+Design decisions:
+- picamera2 import is deferred to the moment a Pi source is created, so dev
+  machines without it still import and run the whole package.
+
+Test status: 13 passed (unchanged). Smoke tested run.py against a synthetic 30
+frame clip, 30 of 30 frames detected at 0.977 mean confidence.
