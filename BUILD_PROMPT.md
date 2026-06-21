@@ -27,7 +27,7 @@ xdetect/
     camera.py                 # CameraSource abstraction: picamera2 | cv2 webcam | video file
     preprocess.py             # grayscale, blur, threshold (Otsu + fixed override), morphology
     detector.py               # contours, X classification (matchShapes + convexity defects), centroid, area, confidence
-    pose.py                   # normalized pixel offset (MVP) + solvePnP metric pose (upgrade), area-based distance proxy
+    pose.py                   # normalized-pixel-offset (default path) plus optional solvePnP metric pose when camera calibration and beacon size are available; area-based distance proxy
     output.py                 # emit results: stdout JSON | serial | MAVLink LANDING_TARGET via pymavlink
     overlay.py                # debug draw: contours, centroid, offset vector, FPS, confidence
     config.py                 # load + validate config.yaml into a dataclass
@@ -71,7 +71,7 @@ BUILD ORDER WITH COMMITS (update log.md every stage, lessons.md on every fix)
    Commit: "feat: camera source abstraction and run loop (#3)"
 4. overlay + tune.py.
    Commit: "feat: debug overlay and live tuner (#4)"
-5. pose.py (offset first, then solvePnP) + output.py (stdout, then serial, then MAVLink).
+5. pose.py (angular-offset default, optional solvePnP metric pose when calibrated) + output.py (stdout, then serial, then MAVLink).
    Commit: "feat: pose estimation and output backends (#5)"
 6. README (hardware notes: NoIR + IR bandpass matched to LED wavelength, short exposure,
    manual gain; WSL dev vs Pi install; tuning workflow; LANDING_TARGET wiring for
