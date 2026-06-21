@@ -216,3 +216,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# xdetect project specific
+.venv/
+tests/fixtures/
+*.npy
+*.mp4
+*.avi
+
+# Local agent settings
+.claude/

@@ -1,0 +1,36 @@
+# xdetect configuration
+# All values can be tuned live with scripts/tune.py and saved back here.
+
+camera:
+  source: auto          # auto | picamera2 | webcam | video
+  device: 0             # webcam index when source is webcam
+  video_path: ""        # path to a video file when source is video
+  width: 640
+  height: 480
+  fps: 30
+
+preprocess:
+  blur_ksize: 5         # Gaussian blur kernel size, odd number
+  use_otsu: true        # true: Otsu auto threshold. false: use fixed_thresh
+  fixed_thresh: 200     # 0-255, used when use_otsu is false
+  morph_ksize: 3        # morphology kernel size for open then close
+  morph_iterations: 1
+
+detector:
+  min_area: 200         # minimum contour area in pixels to consider
+  max_area: 200000      # maximum contour area in pixels to consider
+  match_tolerance: 0.35 # max cv2.matchShapes distance vs reference X, lower is stricter
+  min_defects: 3        # minimum deep convexity defects, an X has 4 notches
+  defect_depth_frac: 0.02  # defect depth threshold as fraction of sqrt(area)
+
+pose:
+  mode: offset          # offset | pnp
+  beacon_size_m: 0.5    # physical X bounding size in meters, for pnp and distance proxy
+  camera_matrix_path: "camera_matrix.npy"
+  dist_coeffs_path: "dist_coeffs.npy"
+
+output:
+  mode: stdout          # stdout | serial | mavlink
+  serial_port: "/dev/ttyUSB0"
+  serial_baud: 115200
+  mavlink_url: "udp:127.0.0.1:14550"
